@@ -243,7 +243,7 @@ What I have been shipping lately, updated automatically:
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Sun-Wukhan&theme=tokyo-night&hide_border=true" alt="Activity Graph" />
+<img src="assets/activity-graph.svg" alt="Activity Graph" />
 
 </div>
 
