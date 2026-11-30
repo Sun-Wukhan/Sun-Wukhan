@@ -62,22 +62,6 @@ Pull requests I have landed in other people's projects, verified against the Git
 | [![Storybook](https://img.shields.io/badge/Storybook-2_merged-FF4785?style=flat-square&logo=storybook&logoColor=white)](https://github.com/storybookjs/storybook) | [#37348](https://github.com/storybookjs/storybook/pull/37348) · [#37374](https://github.com/storybookjs/storybook/pull/37374) |
 | [![Nx](https://img.shields.io/badge/Nx-1_merged-143055?style=flat-square&logo=nx&logoColor=white)](https://github.com/nrwl/nx) | [#37860](https://github.com/nrwl/nx/pull/37860) |
 
-### 🧱 The Merge Wall
-
-<div align="center">
-
-<img src="assets/merge-wall.svg" alt="The Merge Wall: most recently merged pull requests" />
-
-</div>
-
-## ⚡ Recent Activity
-
-What I have been shipping lately, updated automatically:
-
-<!--START_SECTION:activity-->
-1. 🗣 Commented on [#3439](https://github.com/googleapis/python-genai/pull/3439#issuecomment-7284462162) in [googleapis/python-genai](https://github.com/googleapis/python-genai)
-<!--END_SECTION:activity-->
-
 ## 🚀 Featured Projects
 
 - **[Terraformer](https://github.com/Sun-Wukhan/terraformer)**: revived fork of Google's archived Terraformer (reverse Terraform: import existing cloud resources into HCL + state). Releases shipping, GCP / AWS / Azure coverage rebuilt
@@ -239,14 +223,6 @@ What I have been shipping lately, updated automatically:
 
 </div>
 
-### 🔥 Contribution Streak
-
-<div align="center">
-
-<img src="https://streak-stats.demolab.com?user=Sun-Wukhan&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
-
-</div>
-
 ### 🌆 Toronto Contribution Skyline
 
 <div align="center">
@@ -255,7 +231,9 @@ What I have been shipping lately, updated automatically:
 
 </div>
 
-### 🐱 Sifu's Cluster
+### 🔧 Current Tool I'm Working On: K67
+
+**[K67](https://github.com/Sun-Wukhan/k67)** is my cute, AI-allowed Kubernetes CLI — K9s brought a dog, K67 brought a cat. Sifu watches the cluster, and below, my repos as his pods:
 
 <div align="center">
 
@@ -271,43 +249,13 @@ What I have been shipping lately, updated automatically:
 
 </div>
 
-### 🏙️ Contribution City
-
-<div align="center">
-
-<img src="./profile-3d-contrib/profile-gitblock.svg" alt="Contributions rendered as a 3D city skyline" />
-
-</div>
-
 ---
-
-## 🐍 Contribution Snake
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sun-Wukhan/Sun-Wukhan/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Sun-Wukhan/Sun-Wukhan/output/github-contribution-grid-snake.svg" />
-  <img alt="Contribution snake eating my contributions" src="https://raw.githubusercontent.com/Sun-Wukhan/Sun-Wukhan/output/github-contribution-grid-snake.svg" />
-</picture>
-
-</div>
-
-## 👾 Pac-Man Contribution Graph
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sun-Wukhan/Sun-Wukhan/output/pacman-contribution-graph-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Sun-Wukhan/Sun-Wukhan/output/pacman-contribution-graph.svg" />
-  <img alt="Pac-Man eating my contributions" src="https://raw.githubusercontent.com/Sun-Wukhan/Sun-Wukhan/output/pacman-contribution-graph.svg" />
-</picture>
-
-</div>
 
 ## 🎮 Tic-Tac-Toe: play against the internet
 
 Click any empty square. It opens a pre-filled issue; press Submit and the board updates itself. You are whoever's turn it is; wins are credited to your GitHub name.
+
+<img align="right" src="https://komarev.com/ghpvc/?username=Sun-Wukhan&style=flat-square&color=blue" alt="Profile views" />
 
 <!-- TTT:START -->
 
@@ -325,12 +273,4 @@ Click any empty square. It opens a pre-filled issue; press Submit and the board 
 
 <!-- TTT:END -->
 
----
-
-<div align="center">
-
-<img src="https://komarev.com/ghpvc/?username=Sun-Wukhan&style=flat-square&color=blue" alt="Profile views" />
-
-**Thanks for stopping by. The snake ate my contributions, but the PRs are real.** 🐍
-
-</div>
+**Thanks for stopping by. The PRs are real.**
