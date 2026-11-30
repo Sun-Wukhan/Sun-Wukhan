@@ -62,6 +62,14 @@ Pull requests I have landed in other people's projects, verified against the Git
 | [![Storybook](https://img.shields.io/badge/Storybook-2_merged-FF4785?style=flat-square&logo=storybook&logoColor=white)](https://github.com/storybookjs/storybook) | [#37348](https://github.com/storybookjs/storybook/pull/37348) · [#37374](https://github.com/storybookjs/storybook/pull/37374) |
 | [![Nx](https://img.shields.io/badge/Nx-1_merged-143055?style=flat-square&logo=nx&logoColor=white)](https://github.com/nrwl/nx) | [#37860](https://github.com/nrwl/nx/pull/37860) |
 
+### 🧱 The Merge Wall
+
+<div align="center">
+
+<img src="assets/merge-wall.svg" alt="The Merge Wall: most recently merged pull requests" />
+
+</div>
+
 ## ⚡ Recent Activity
 
 What I have been shipping lately, updated automatically:
@@ -239,11 +247,27 @@ What I have been shipping lately, updated automatically:
 
 </div>
 
-### 📈 Activity Graph
+### 🌆 Toronto Contribution Skyline
 
 <div align="center">
 
-<img src="assets/activity-graph.svg" alt="Activity Graph" />
+<img src="assets/skyline.svg" alt="Toronto Contribution Skyline: one building per week of contributions" />
+
+</div>
+
+### 🐱 Sifu's Cluster
+
+<div align="center">
+
+<img src="assets/cluster.svg" alt="Sifu's Cluster: recent repos as pods" />
+
+</div>
+
+### 🕹️ High Score
+
+<div align="center">
+
+<img src="assets/scoreboard.svg" alt="High Score: merged, open, reviews, issues, streak" />
 
 </div>
 
