@@ -54,7 +54,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 
 <div align="center">
 
-![Upstream PRs merged](https://img.shields.io/badge/Upstream_PRs_merged-12%2B-9ece6a?style=for-the-badge)
+![Upstream PRs merged](https://img.shields.io/badge/Upstream_PRs_merged-19%2B-9ece6a?style=for-the-badge)
 ![GitHub Marketplace actions](https://img.shields.io/badge/GitHub_Marketplace_actions-2-bb9af7?style=for-the-badge)
 ![Terraformer v1.0.5 shipping](https://img.shields.io/badge/Terraformer-v1.0.5_shipping-7aa2f7?style=for-the-badge)
 
@@ -65,10 +65,14 @@ Pull requests I have landed in other people's projects, verified against the Git
 | [![external-dns](https://img.shields.io/badge/external--dns-2_merged-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](https://github.com/kubernetes-sigs/external-dns) | [#6790](https://github.com/kubernetes-sigs/external-dns/pull/6790) · [#6791](https://github.com/kubernetes-sigs/external-dns/pull/6791) |
 | [![Argo CD](https://img.shields.io/badge/Argo_CD-3_merged-EF7B4D?style=flat-square&logo=argo&logoColor=white)](https://github.com/argoproj/argo-cd) | [#30572](https://github.com/argoproj/argo-cd/pull/30572) · [#30855](https://github.com/argoproj/argo-cd/pull/30855) · [#30884](https://github.com/argoproj/argo-cd/pull/30884) |
 | [![Emissary](https://img.shields.io/badge/Emissary-1_merged-A8252F?style=flat-square)](https://github.com/emissary-ingress/emissary) | [#6015](https://github.com/emissary-ingress/emissary/pull/6015) |
-| [![rclone](https://img.shields.io/badge/rclone-2_merged-3ABBF0?style=flat-square&logo=rclone&logoColor=white)](https://github.com/rclone/rclone) | [#10206](https://github.com/rclone/rclone/pull/10206) · [#10289](https://github.com/rclone/rclone/pull/10289) |
+| [![rclone](https://img.shields.io/badge/rclone-5_merged-3ABBF0?style=flat-square&logo=rclone&logoColor=white)](https://github.com/rclone/rclone) | [#10206](https://github.com/rclone/rclone/pull/10206) · [#10267](https://github.com/rclone/rclone/pull/10267) · [#10274](https://github.com/rclone/rclone/pull/10274) · [#10289](https://github.com/rclone/rclone/pull/10289) · [#10330](https://github.com/rclone/rclone/pull/10330) |
 | [![Prometheus](https://img.shields.io/badge/Prometheus-1_merged-E6522C?style=flat-square&logo=prometheus&logoColor=white)](https://github.com/prometheus/prometheus) | [#20302](https://github.com/prometheus/prometheus/pull/20302) |
+| [![Prometheus Operator](https://img.shields.io/badge/Prometheus_Operator-1_merged-E6522C?style=flat-square&logo=prometheus&logoColor=white)](https://github.com/prometheus-operator/prometheus-operator) | [#9029](https://github.com/prometheus-operator/prometheus-operator/pull/9029) |
 | [![Storybook](https://img.shields.io/badge/Storybook-2_merged-FF4785?style=flat-square&logo=storybook&logoColor=white)](https://github.com/storybookjs/storybook) | [#37348](https://github.com/storybookjs/storybook/pull/37348) · [#37374](https://github.com/storybookjs/storybook/pull/37374) |
 | [![Nx](https://img.shields.io/badge/Nx-1_merged-143055?style=flat-square&logo=nx&logoColor=white)](https://github.com/nrwl/nx) | [#37860](https://github.com/nrwl/nx/pull/37860) |
+| [![Jaeger](https://img.shields.io/badge/Jaeger-1_merged-66CFE3?style=flat-square&logo=jaeger&logoColor=white)](https://github.com/jaegertracing/jaeger) | [#10124](https://github.com/jaegertracing/jaeger/pull/10124) |
+| [![Expo](https://img.shields.io/badge/Expo-1_merged-000020?style=flat-square&logo=expo&logoColor=white)](https://github.com/expo/expo) | [#53443](https://github.com/expo/expo/pull/53443) |
+| [![AI Security Tools](https://img.shields.io/badge/AI_Security_Tools-1_merged-4B275F?style=flat-square)](https://github.com/scadastrangelove/awesome-ai-security-tools) | [#242](https://github.com/scadastrangelove/awesome-ai-security-tools/pull/242) |
 
 ## 🚀 Featured Projects
 
