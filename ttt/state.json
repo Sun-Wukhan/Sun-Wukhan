@@ -6,13 +6,13 @@
     "",
     "X",
     "O",
-    "",
+    "O",
     "",
     "O"
   ],
   "draws": 0,
   "game_number": 1,
-  "last_move": "@Sun-Wukhan took C1 as X",
-  "turn": "O",
+  "last_move": "@Sun-Wukhan took A3 as O",
+  "turn": "X",
   "wins": {}
 }
