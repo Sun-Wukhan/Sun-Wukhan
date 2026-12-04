@@ -84,17 +84,6 @@ Pull requests I have landed in other people's projects, verified against the Git
 - **[semantic-gate](https://github.com/Sun-Wukhan/semantic-gate)**: CI gate for semantic drift in dbt projects: catches definition changes that alter meaning without changing schema
 - **[peer-trust-network](https://github.com/Sun-Wukhan/peer-trust-network)**: peer-to-peer trust network: Web-of-Trust PKI with in-person attestations and a public trust score
 
-<table>
-  <tr>
-    <td><a href="https://github.com/Sun-Wukhan/terraformer"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Sun-Wukhan&repo=terraformer&theme=tokyonight" alt="Terraformer repo card" /></a><br /><img src="https://img.shields.io/github/v/release/Sun-Wukhan/terraformer?style=flat-square" alt="Terraformer latest release" /> <img src="https://img.shields.io/github/stars/Sun-Wukhan/terraformer?style=flat-square" alt="Terraformer stars" /> <img src="https://img.shields.io/github/last-commit/Sun-Wukhan/terraformer?style=flat-square" alt="Terraformer last commit" /></td>
-    <td><a href="https://github.com/Sun-Wukhan/pickle-sentry"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Sun-Wukhan&repo=pickle-sentry&theme=tokyonight" alt="pickle-sentry repo card" /></a><br /><img src="https://img.shields.io/github/v/release/Sun-Wukhan/pickle-sentry?style=flat-square" alt="pickle-sentry latest release" /> <img src="https://img.shields.io/github/stars/Sun-Wukhan/pickle-sentry?style=flat-square" alt="pickle-sentry stars" /> <img src="https://img.shields.io/github/last-commit/Sun-Wukhan/pickle-sentry?style=flat-square" alt="pickle-sentry last commit" /></td>
-  </tr>
-  <tr>
-    <td><a href="https://github.com/Sun-Wukhan/pbt-sentry"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Sun-Wukhan&repo=pbt-sentry&theme=tokyonight" alt="pbt-sentry repo card" /></a><br /><img src="https://img.shields.io/github/v/release/Sun-Wukhan/pbt-sentry?style=flat-square" alt="pbt-sentry latest release" /> <img src="https://img.shields.io/github/stars/Sun-Wukhan/pbt-sentry?style=flat-square" alt="pbt-sentry stars" /> <img src="https://img.shields.io/github/last-commit/Sun-Wukhan/pbt-sentry?style=flat-square" alt="pbt-sentry last commit" /></td>
-    <td><a href="https://github.com/Sun-Wukhan/semantic-gate"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Sun-Wukhan&repo=semantic-gate&theme=tokyonight" alt="semantic-gate repo card" /></a><br /><img src="https://img.shields.io/github/v/release/Sun-Wukhan/semantic-gate?style=flat-square" alt="semantic-gate latest release" /> <img src="https://img.shields.io/github/stars/Sun-Wukhan/semantic-gate?style=flat-square" alt="semantic-gate stars" /> <img src="https://img.shields.io/github/last-commit/Sun-Wukhan/semantic-gate?style=flat-square" alt="semantic-gate last commit" /></td>
-  </tr>
-</table>
-
 ---
 
 ## 🛠️ Tech Stack
