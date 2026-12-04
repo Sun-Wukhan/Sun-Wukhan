@@ -1,18 +1,20 @@
 {
   "board": [
-    "X",
     "",
-    "X",
     "",
-    "X",
-    "O",
-    "O",
     "",
-    "O"
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
   ],
   "draws": 0,
-  "game_number": 1,
-  "last_move": "@Sun-Wukhan took A3 as O",
+  "game_number": 2,
+  "last_move": "@Sun-Wukhan took B1 as X",
   "turn": "X",
-  "wins": {}
+  "wins": {
+    "Sun-Wukhan": 1
+  }
 }
