@@ -217,15 +217,6 @@ Pull requests I have landed in other people's projects, verified against the Git
 
 ---
 
-## 📊 GitHub Statistics
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=Sun-Wukhan&show_icons=true&theme=tokyonight" alt="Navid's GitHub Stats" height="180" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sun-Wukhan&layout=compact&theme=tokyonight" alt="Most Used Languages" height="180" />
-
-</div>
-
 ### 🔧 Current Tool I'm Working On: K67
 
 **[K67](https://github.com/Sun-Wukhan/k67)** is my cute, AI-allowed Kubernetes CLI — K9s brought a dog, K67 brought a cat. Sifu watches the cluster, and below, my repos as his pods:
