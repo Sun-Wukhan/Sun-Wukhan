@@ -6,6 +6,7 @@ Generates four SVGs in assets/ from live GitHub data:
   cluster.svg     Sifu's Cluster (recent repos as pods, with Sifu's verdict)
   merge-wall.svg  The Merge Wall (most recently merged PRs + total)
   scoreboard.svg  High Score (merged / open / reviews / issues / streak)
+  outfit.svg      Sifu's Outfit of the Day (Toronto forecast, via Open-Meteo)
 
 Data: the public contributions calendar (no token) + the GitHub
 search API (uses GH_TOKEN/GITHUB_TOKEN when present, e.g. in Actions).
@@ -201,6 +202,109 @@ def scoreboard(stats):
     return "".join(parts)
 
 
+# ---------------- Sifu's Outfit of the Day ----------------
+FORECAST_URL = (
+    "https://api.open-meteo.com/v1/forecast"
+    "?latitude=43.6532&longitude=-79.3832"
+    "&daily=temperature_2m_max,temperature_2m_min,weather_code"
+    "&timezone=America%2FToronto&forecast_days=1"
+)
+
+CONDITIONS = {
+    0: "Clear", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle",
+    56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Rain", 63: "Rain",
+    65: "Rain", 66: "Freezing rain", 67: "Freezing rain", 71: "Snow",
+    73: "Snow", 75: "Snow", 77: "Snow", 80: "Rain showers",
+    81: "Rain showers", 82: "Rain showers", 85: "Snow showers",
+    86: "Snow showers", 95: "Thunderstorm", 96: "Thunderstorm",
+    99: "Thunderstorm",
+}
+
+CAT = ["/\\_/\\", "( o.o )", " > ^ <"]
+RAIN_CODES = {51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82}
+SNOW_CODES = {71, 73, 75, 77, 85, 86}
+
+
+def fetch_forecast():
+    req = urllib.request.Request(FORECAST_URL, headers={"User-Agent": "profile-cards"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    d = data["daily"]
+    return (float(d["temperature_2m_max"][0]),
+            float(d["temperature_2m_min"][0]),
+            int(d["weather_code"][0]))
+
+
+def pick_outfit(high, code):
+    """Return (cat lines as (text, colour) pairs, outfit label, note)."""
+    plain = [(line, PURPLE) for line in CAT]
+    collar = [("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
+              (" (===)", YELLOW), (" > ^ <", PURPLE)]
+    if code in (95, 96, 99):
+        return ([("/\\_/\\", PURPLE), ("( -.- )  z z", PURPLE),
+                 (" (_____) ", PURPLE)],
+                "Indoor loaf mode",
+                "Thunderstorm over Toronto. Sifu reviewed the forecast and declined to participate.")
+    if code in RAIN_CODES:
+        return ([("    /\\", BLUE), ("   /  \\", BLUE), ("    |", BLUE)] + plain,
+                "Umbrella deployed",
+                "Rain in Toronto. The umbrella is Sifu's. You may share it if he approves.")
+    if code in SNOW_CODES:
+        return ([("  _===_", BLUE), ("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
+                 (" (###)", PINK), (" > ^ <", PURPLE)],
+                "Tuque, scarf, full parka",
+                "Snow today. Sifu is dressed like a tiny expedition.")
+    if high <= -8:
+        return ([("  _===_", BLUE), ("/\\_/\\", PURPLE), ("( -.- )", PURPLE),
+                 (" (###)", PINK), (" > ^ <", PURPLE)],
+                "Parka, tuque, scarf, regret",
+                "Dangerously cold. Sifu's review of winter: one star.")
+    if high <= 0:
+        return ([("  _===_", BLUE), ("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
+                 (" (###)", PINK), (" > ^ <", PURPLE)],
+                "Tuque and a heavy coat",
+                "Below zero in Toronto. The tuque is load-bearing.")
+    if high <= 7:
+        return ([("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
+                 (" (###)", PINK), (" > ^ <", PURPLE)],
+                "Scarf and jacket",
+                "Cold enough to justify the scarf. Sifu checked twice.")
+    if high <= 13:
+        return ([("  .---.", YELLOW)] + plain,
+                "Hoodie weather",
+                "Peak hoodie conditions. Sifu is in his element.")
+    if high <= 19:
+        return (collar, "Light jacket, collar out",
+                "Mild in Toronto. The black and yellow collar is on display.")
+    if high <= 25:
+        return (collar, "Tee shirt and the black and yellow collar",
+                "Warm today. Collar out, supervision on.")
+    return ([("/\\_/\\", PURPLE), ("( \u25a0.\u25a0 )", PURPLE),
+             (" (===)", YELLOW), (" > ^ <", PURPLE)],
+            "Shades on, collar out",
+            "Heat wave rules: shade, water, zero urgency.")
+
+
+def outfit(high, low, code):
+    lines, label, note = pick_outfit(high, code)
+    condition = CONDITIONS.get(code, "Unknown")
+    W, H = 800, 168
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+             f'<rect width="{W}" height="{H}" rx="8" fill="{BG}"/>',
+             f'<text x="24" y="34" fill="{BRIGHT}" font-size="15" font-weight="bold" font-family="{FONT}">Sifu&#8217;s Outfit of the Day</text>',
+             f'<text x="24" y="62" fill="{TEXT}" font-size="12.5" font-family="{FONT}">Toronto today: high {high:.0f}&#176;C &#183; low {low:.0f}&#176;C &#183; {esc(condition)}</text>',
+             f'<text x="24" y="92" fill="{YELLOW}" font-size="13.5" font-weight="bold" font-family="{FONT}">Sifu wears: {esc(label)}</text>',
+             f'<text x="24" y="116" fill="{TEXT}" font-size="11.5" font-family="{FONT}">{esc(note)}</text>',
+             f'<text x="24" y="148" fill="{TEXT}" font-size="10" font-family="{FONT}">Picked from the morning forecast. The cat does not negotiate.</text>']
+    y = 44
+    for text_line, colour in lines:
+        parts.append(f'<text x="606" y="{y}" fill="{colour}" font-size="15" font-family="{MONO}">{esc(text_line)}</text>')
+        y += 20
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def main():
     days = fetch_days()
     merged = search(f"author:{USER} type:pr is:merged", per_page=12, sort="updated")
@@ -217,6 +321,11 @@ def main():
             "reviews": reviews["total_count"], "issues": issues["total_count"],
             "streak": streaks(days)}),
     }
+    try:
+        hi, lo, code = fetch_forecast()
+        out["outfit.svg"] = outfit(hi, lo, code)
+    except Exception as exc:  # a forecast outage must not kill the other cards
+        print(f"outfit card skipped: {exc}")
     os.makedirs("assets", exist_ok=True)
     for name, svg in out.items():
         with open(f"assets/{name}", "w") as f:

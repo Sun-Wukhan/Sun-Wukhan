@@ -14,6 +14,12 @@
 
 </div>
 
+<div align="center">
+
+<img src="assets/outfit.svg" alt="Sifu's outfit of the day, chosen from Toronto's forecast" />
+
+</div>
+
 ```console
 $ whoami
 navid-khan
@@ -234,6 +240,16 @@ Pull requests I have landed in other people's projects, verified against the Git
 <img src="assets/scoreboard.svg" alt="High Score: merged, open, reviews, issues, streak" />
 
 </div>
+
+### 🐟 Feed Sifu
+
+<div align="center">
+
+<img src="assets/sifu.svg" alt="Feed Sifu: the profile cat accepts fish" />
+
+</div>
+
+Sifu accepts fish. [Open a feeding issue](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=feed%3A%20%F0%9F%90%9F) titled `feed: 🐟`, press Submit, and the card updates itself. Your name goes on the feeder board.
 
 ---
 
