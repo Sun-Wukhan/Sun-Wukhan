@@ -1,1 +1,8 @@
-{"feeders":{},"fish":0,"last_fed_at":null,"last_fed_by":null}
+{
+  "feeders": {
+    "Sun-Wukhan": 1
+  },
+  "fish": 1,
+  "last_fed_at": "2026-12-04",
+  "last_fed_by": "Sun-Wukhan"
+}
