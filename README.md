@@ -226,14 +226,6 @@ Pull requests I have landed in other people's projects, verified against the Git
 
 </div>
 
-### 🌆 Toronto Contribution Skyline
-
-<div align="center">
-
-<img src="assets/skyline.svg" alt="Toronto Contribution Skyline: one building per week of contributions" />
-
-</div>
-
 ### 🔧 Current Tool I'm Working On: K67
 
 **[K67](https://github.com/Sun-Wukhan/k67)** is my cute, AI-allowed Kubernetes CLI — K9s brought a dog, K67 brought a cat. Sifu watches the cluster, and below, my repos as his pods:
