@@ -221,7 +221,6 @@ CONDITIONS = {
     99: "Thunderstorm",
 }
 
-CAT = ["/\\_/\\", "( o.o )", " > ^ <"]
 RAIN_CODES = {51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82}
 SNOW_CODES = {71, 73, 75, 77, 85, 86}
 
@@ -237,57 +236,164 @@ def fetch_forecast():
 
 
 def pick_outfit(high, code):
-    """Return (cat lines as (text, colour) pairs, outfit label, note)."""
-    plain = [(line, PURPLE) for line in CAT]
-    collar = [("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
-              (" (===)", YELLOW), (" > ^ <", PURPLE)]
+    """Return (art key, outfit label, note) for today's forecast."""
     if code in (95, 96, 99):
-        return ([("/\\_/\\", PURPLE), ("( -.- )  z z", PURPLE),
-                 (" (_____) ", PURPLE)],
-                "Indoor loaf mode",
+        return ("loaf", "Indoor loaf mode",
                 "Thunderstorm over Toronto. Sifu reviewed the forecast and declined to participate.")
     if code in RAIN_CODES:
-        return ([("    /\\", BLUE), ("   /  \\", BLUE), ("    |", BLUE)] + plain,
-                "Umbrella deployed",
+        return ("umbrella", "Umbrella deployed",
                 "Rain in Toronto. The umbrella is Sifu's. You may share it if he approves.")
     if code in SNOW_CODES:
-        return ([("  _===_", BLUE), ("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
-                 (" (###)", PINK), (" > ^ <", PURPLE)],
-                "Tuque, scarf, full parka",
+        return ("tuque_scarf", "Tuque, scarf, full parka",
                 "Snow today. Sifu is dressed like a tiny expedition.")
     if high <= -8:
-        return ([("  _===_", BLUE), ("/\\_/\\", PURPLE), ("( -.- )", PURPLE),
-                 (" (###)", PINK), (" > ^ <", PURPLE)],
-                "Parka, tuque, scarf, regret",
+        return ("parka", "Parka, tuque, scarf, regret",
                 "Dangerously cold. Sifu's review of winter: one star.")
     if high <= 0:
-        return ([("  _===_", BLUE), ("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
-                 (" (###)", PINK), (" > ^ <", PURPLE)],
-                "Tuque and a heavy coat",
+        return ("tuque_scarf", "Tuque and a heavy coat",
                 "Below zero in Toronto. The tuque is load-bearing.")
     if high <= 7:
-        return ([("/\\_/\\", PURPLE), ("( o.o )", PURPLE),
-                 (" (###)", PINK), (" > ^ <", PURPLE)],
-                "Scarf and jacket",
+        return ("scarf", "Scarf and jacket",
                 "Cold enough to justify the scarf. Sifu checked twice.")
     if high <= 13:
-        return ([("  .---.", YELLOW)] + plain,
-                "Hoodie weather",
+        return ("hoodie", "Hoodie weather",
                 "Peak hoodie conditions. Sifu is in his element.")
     if high <= 19:
-        return (collar, "Light jacket, collar out",
+        return ("collar", "Light jacket, collar out",
                 "Mild in Toronto. The black and yellow collar is on display.")
     if high <= 25:
-        return (collar, "Tee shirt and the black and yellow collar",
+        return ("collar", "Tee shirt and the black and yellow collar",
                 "Warm today. Collar out, supervision on.")
-    return ([("/\\_/\\", PURPLE), ("( \u25a0.\u25a0 )", PURPLE),
-             (" (===)", YELLOW), (" > ^ <", PURPLE)],
-            "Shades on, collar out",
+    return ("shades", "Shades on, collar out",
             "Heat wave rules: shade, water, zero urgency.")
 
 
+CATFILL = "#626a99"
+CATDARK = "#1a1b27"
+
+
+def sifu_cat(eyes="dot"):
+    """Sifu sitting, front view, centred near (672, 100). SVG shapes only."""
+    p = []
+    # tail, curled up the right side
+    p.append(f'<path d="M704 140 Q738 140 736 112" fill="none" stroke="{CATFILL}" stroke-width="8" stroke-linecap="round"/>')
+    # body
+    p.append(f'<path d="M634 152 L641 112 Q644 94 672 94 Q700 94 703 112 L710 152 Z" fill="{CATFILL}"/>')
+    # ears
+    p.append(f'<polygon points="651,60 647,33 670,49" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="693,60 697,33 674,49" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="653,54 651,41 664,49" fill="{PINK}"/>')
+    p.append(f'<polygon points="691,54 693,41 680,49" fill="{PINK}"/>')
+    # head
+    p.append(f'<circle cx="672" cy="76" r="27" fill="{CATFILL}"/>')
+    # face
+    if eyes == "squint":
+        p.append(f'<path d="M656 76 L668 76 M676 76 L688 76" stroke="{CATDARK}" stroke-width="2.6" stroke-linecap="round"/>')
+    elif eyes == "closed":
+        p.append(f'<path d="M656 75 Q662 79 668 75 M676 75 Q682 79 688 75" fill="none" stroke="{CATDARK}" stroke-width="2.4" stroke-linecap="round"/>')
+    else:
+        p.append(f'<circle cx="662" cy="75" r="3.1" fill="{CATDARK}"/>')
+        p.append(f'<circle cx="682" cy="75" r="3.1" fill="{CATDARK}"/>')
+    p.append(f'<polygon points="672,81 668.6,85.4 675.4,85.4" fill="{PINK}"/>')
+    p.append(f'<path d="M672 85.4 Q672 89 667 89.4 M672 85.4 Q672 89 677 89.4" fill="none" stroke="{CATDARK}" stroke-width="1.7" stroke-linecap="round"/>')
+    # whiskers
+    p.append(f'<path d="M644 82 L624 77 M645 88 L626 90 M700 82 L720 77 M699 88 L718 90" stroke="{CATFILL}" stroke-width="2" stroke-linecap="round"/>')
+    # paws
+    p.append(f'<ellipse cx="657" cy="152" rx="10" ry="4.6" fill="{CATFILL}"/>')
+    p.append(f'<ellipse cx="687" cy="152" rx="10" ry="4.6" fill="{CATFILL}"/>')
+    return "".join(p)
+
+
+def acc_umbrella():
+    p = []
+    # rain dashes
+    for x, y in [(588, 44), (574, 74), (756, 40), (764, 72), (606, 96), (742, 98)]:
+        p.append(f'<line x1="{x}" y1="{y}" x2="{x - 5}" y2="{y + 11}" stroke="{BLUE}" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>')
+    # pole, behind the cat, with its hook showing at the right paw
+    p.append(f'<path d="M672 16 L672 128 Q672 140 660 138" fill="none" stroke="{YELLOW}" stroke-width="3.4" stroke-linecap="round"/>')
+    # canopy: dome with a scalloped hem
+    p.append(f'<path d="M596 62 A76 54 0 0 1 748 62 Q738.5 52 729 62 Q719.5 52 710 62 Q700.5 52 691 62 Q681.5 52 672 62 Q662.5 52 653 62 Q643.5 52 634 62 Q624.5 52 615 62 Q605.5 52 596 62 Z" fill="{BLUE}"/>')
+    p.append(f'<circle cx="672" cy="13" r="3.6" fill="{YELLOW}"/>')
+    return "".join(p)
+
+
+def acc_tuque():
+    p = []
+    p.append(f'<path d="M645 58 A27 25 0 0 1 699 58 L699 50 L645 50 Z" fill="{BLUE}"/>')
+    p.append(f'<rect x="643" y="52" width="58" height="10" rx="5" fill="{BLUE}"/>')
+    p.append(f'<circle cx="672" cy="27" r="7" fill="{YELLOW}"/>')
+    return "".join(p)
+
+
+def acc_scarf():
+    p = []
+    p.append(f'<rect x="639" y="97" width="66" height="13" rx="6.5" fill="{PINK}"/>')
+    p.append(f'<rect x="688" y="104" width="12" height="27" rx="4" fill="{PINK}"/>')
+    p.append(f'<path d="M691 131 L691 136 M697 131 L697 136" stroke="{PINK}" stroke-width="2.2" stroke-linecap="round"/>')
+    return "".join(p)
+
+
+def acc_hoodie():
+    p = []
+    p.append(f'<circle cx="672" cy="74" r="36" fill="{YELLOW}"/>')
+    p.append(f'<path d="M664 100 L661 112 M680 100 L683 112" stroke="{YELLOW}" stroke-width="3" stroke-linecap="round"/>')
+    return "".join(p)
+
+
+def acc_collar():
+    p = []
+    p.append(f'<rect x="646" y="95" width="52" height="10" rx="5" fill="#2a2b3d" stroke="{YELLOW}" stroke-width="1.6"/>')
+    p.append(f'<circle cx="672" cy="109" r="4.6" fill="{YELLOW}"/>')
+    return "".join(p)
+
+
+def acc_shades():
+    p = []
+    p.append(f'<path d="M648 68 L638 58 M696 68 L706 58" stroke="{CATDARK}" stroke-width="3" stroke-linecap="round"/>')
+    p.append(f'<rect x="645" y="65" width="23" height="15" rx="5" fill="{CATDARK}"/>')
+    p.append(f'<rect x="676" y="65" width="23" height="15" rx="5" fill="{CATDARK}"/>')
+    p.append(f'<path d="M668 70 L676 70" stroke="{CATDARK}" stroke-width="3"/>')
+    return "".join(p)
+
+
+def sifu_loaf():
+    p = []
+    p.append(f'<rect x="604" y="106" width="136" height="42" rx="19" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="614,96 612,76 632,88" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="640,92 646,73 656,90" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="617,91 616,82 627,88" fill="{PINK}"/>')
+    p.append(f'<circle cx="630" cy="104" r="21" fill="{CATFILL}"/>')
+    p.append(f'<path d="M616 103 Q621 107 626 103 M634 103 Q639 107 644 103" fill="none" stroke="{CATDARK}" stroke-width="2.2" stroke-linecap="round"/>')
+    p.append(f'<polygon points="630,110 627.4,113.2 632.6,113.2" fill="{PINK}"/>')
+    p.append(f'<path d="M610 112 L598 109 M611 118 L600 119" stroke="{CATFILL}" stroke-width="2" stroke-linecap="round"/>')
+    p.append(f'<path d="M700 148 Q736 146 740 128" fill="none" stroke="{CATFILL}" stroke-width="7" stroke-linecap="round"/>')
+    p.append(f'<text x="706" y="88" fill="{PURPLE}" font-size="13" font-family="{FONT}">z</text>')
+    p.append(f'<text x="722" y="68" fill="{PURPLE}" font-size="18" font-family="{FONT}">z</text>')
+    return "".join(p)
+
+
+def sifu_art(key):
+    if key == "loaf":
+        return sifu_loaf()
+    if key == "umbrella":
+        return acc_umbrella() + sifu_cat()
+    if key == "tuque_scarf":
+        return sifu_cat() + acc_tuque() + acc_scarf()
+    if key == "parka":
+        return sifu_cat(eyes="squint") + acc_tuque() + acc_scarf()
+    if key == "scarf":
+        return sifu_cat() + acc_scarf()
+    if key == "hoodie":
+        return acc_hoodie() + sifu_cat()
+    if key == "collar":
+        return sifu_cat() + acc_collar()
+    if key == "shades":
+        return sifu_cat() + acc_collar() + acc_shades()
+    return sifu_cat()
+
+
 def outfit(high, low, code):
-    lines, label, note = pick_outfit(high, code)
+    key, label, note = pick_outfit(high, code)
     condition = CONDITIONS.get(code, "Unknown")
     W, H = 800, 168
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
@@ -296,14 +402,10 @@ def outfit(high, low, code):
              f'<text x="24" y="62" fill="{TEXT}" font-size="12.5" font-family="{FONT}">Toronto today: high {high:.0f}&#176;C &#183; low {low:.0f}&#176;C &#183; {esc(condition)}</text>',
              f'<text x="24" y="92" fill="{YELLOW}" font-size="13.5" font-weight="bold" font-family="{FONT}">Sifu wears: {esc(label)}</text>',
              f'<text x="24" y="116" fill="{TEXT}" font-size="11.5" font-family="{FONT}">{esc(note)}</text>',
-             f'<text x="24" y="148" fill="{TEXT}" font-size="10" font-family="{FONT}">Picked from the morning forecast. The cat does not negotiate.</text>']
-    y = 44
-    for text_line, colour in lines:
-        parts.append(f'<text x="606" y="{y}" fill="{colour}" font-size="15" font-family="{MONO}">{esc(text_line)}</text>')
-        y += 20
-    parts.append("</svg>")
+             f'<text x="24" y="148" fill="{TEXT}" font-size="10" font-family="{FONT}">Picked from the morning forecast. The cat does not negotiate.</text>',
+             sifu_art(key),
+             "</svg>"]
     return "".join(parts)
-
 
 def main():
     days = fetch_days()
