@@ -268,39 +268,59 @@ def pick_outfit(high, code):
             "Heat wave rules: shade, water, zero urgency.")
 
 
-CATFILL = "#626a99"
+CATFILL = "#9a7b4f"
 CATDARK = "#1a1b27"
+TABBY = "#4a3826"
+CREAM = "#f2ede4"
+EYEGREEN = "#b5cc6a"
+NOSE = "#b06a52"
+EARPINK = "#cf8f76"
 
 
 def sifu_cat(eyes="dot"):
-    """Sifu sitting, front view, centred near (672, 100). SVG shapes only."""
+    """Sifu sitting, front view, centred near (672, 100). A mackerel tabby:
+    tawny brown coat, dark stripes, white bib and paws, green eyes."""
     p = []
-    # tail, curled up the right side
+    # tail, curled up the right side, ringed with a dark tip
     p.append(f'<path d="M704 140 Q738 140 736 112" fill="none" stroke="{CATFILL}" stroke-width="8" stroke-linecap="round"/>')
+    p.append(f'<path d="M724 134 L732 128 M733 122 L739 118" stroke="{TABBY}" stroke-width="3" stroke-linecap="round"/>')
+    p.append(f'<path d="M736 112 L735 104" stroke="{TABBY}" stroke-width="8" stroke-linecap="round"/>')
     # body
     p.append(f'<path d="M634 152 L641 112 Q644 94 672 94 Q700 94 703 112 L710 152 Z" fill="{CATFILL}"/>')
+    # mackerel stripes down both sides of the body
+    p.append(f'<path d="M650 106 Q647 120 650 134 M694 106 Q697 120 694 134 M643 118 Q641 128 643 140 M701 118 Q703 128 701 140" fill="none" stroke="{TABBY}" stroke-width="3" stroke-linecap="round" opacity="0.75"/>')
+    # white bib
+    p.append(f'<path d="M672 100 C660 108 658 128 672 143 C686 128 684 108 672 100 Z" fill="{CREAM}"/>')
     # ears
     p.append(f'<polygon points="651,60 647,33 670,49" fill="{CATFILL}"/>')
     p.append(f'<polygon points="693,60 697,33 674,49" fill="{CATFILL}"/>')
-    p.append(f'<polygon points="653,54 651,41 664,49" fill="{PINK}"/>')
-    p.append(f'<polygon points="691,54 693,41 680,49" fill="{PINK}"/>')
+    p.append(f'<polygon points="653,54 651,41 664,49" fill="{EARPINK}"/>')
+    p.append(f'<polygon points="691,54 693,41 680,49" fill="{EARPINK}"/>')
     # head
     p.append(f'<circle cx="672" cy="76" r="27" fill="{CATFILL}"/>')
+    # the tabby M on the forehead
+    p.append(f'<path d="M659 57 L661 66 M672 55 L672 65 M685 57 L683 66" stroke="{TABBY}" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>')
+    # cheek stripes
+    p.append(f'<path d="M648 84 L657 86 M649 91 L657 91 M696 84 L687 86 M695 91 L687 91" stroke="{TABBY}" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>')
+    # white muzzle and chin
+    p.append(f'<ellipse cx="672" cy="88" rx="11" ry="6.5" fill="{CREAM}"/>')
     # face
     if eyes == "squint":
         p.append(f'<path d="M656 76 L668 76 M676 76 L688 76" stroke="{CATDARK}" stroke-width="2.6" stroke-linecap="round"/>')
     elif eyes == "closed":
         p.append(f'<path d="M656 75 Q662 79 668 75 M676 75 Q682 79 688 75" fill="none" stroke="{CATDARK}" stroke-width="2.4" stroke-linecap="round"/>')
     else:
-        p.append(f'<circle cx="662" cy="75" r="3.1" fill="{CATDARK}"/>')
-        p.append(f'<circle cx="682" cy="75" r="3.1" fill="{CATDARK}"/>')
-    p.append(f'<polygon points="672,81 668.6,85.4 675.4,85.4" fill="{PINK}"/>')
+        p.append(f'<circle cx="662" cy="75" r="3.6" fill="{EYEGREEN}"/>')
+        p.append(f'<circle cx="682" cy="75" r="3.6" fill="{EYEGREEN}"/>')
+        p.append(f'<circle cx="662" cy="75" r="1.7" fill="{CATDARK}"/>')
+        p.append(f'<circle cx="682" cy="75" r="1.7" fill="{CATDARK}"/>')
+    p.append(f'<polygon points="672,81 668.6,85.4 675.4,85.4" fill="{NOSE}"/>')
     p.append(f'<path d="M672 85.4 Q672 89 667 89.4 M672 85.4 Q672 89 677 89.4" fill="none" stroke="{CATDARK}" stroke-width="1.7" stroke-linecap="round"/>')
-    # whiskers
-    p.append(f'<path d="M644 82 L624 77 M645 88 L626 90 M700 82 L720 77 M699 88 L718 90" stroke="{CATFILL}" stroke-width="2" stroke-linecap="round"/>')
-    # paws
-    p.append(f'<ellipse cx="657" cy="152" rx="10" ry="4.6" fill="{CATFILL}"/>')
-    p.append(f'<ellipse cx="687" cy="152" rx="10" ry="4.6" fill="{CATFILL}"/>')
+    # whiskers, white like his
+    p.append(f'<path d="M644 82 L624 77 M645 88 L626 90 M700 82 L720 77 M699 88 L718 90" stroke="{CREAM}" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>')
+    # white paws
+    p.append(f'<ellipse cx="657" cy="152" rx="10" ry="4.6" fill="{CREAM}"/>')
+    p.append(f'<ellipse cx="687" cy="152" rx="10" ry="4.6" fill="{CREAM}"/>')
     return "".join(p)
 
 
@@ -359,14 +379,22 @@ def acc_shades():
 def sifu_loaf():
     p = []
     p.append(f'<rect x="604" y="106" width="136" height="42" rx="19" fill="{CATFILL}"/>')
+    # mackerel stripes across the loaf's back
+    p.append(f'<path d="M664 108 L664 120 M688 108 L688 121 M712 109 L711 120" stroke="{TABBY}" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>')
     p.append(f'<polygon points="614,96 612,76 632,88" fill="{CATFILL}"/>')
     p.append(f'<polygon points="640,92 646,73 656,90" fill="{CATFILL}"/>')
-    p.append(f'<polygon points="617,91 616,82 627,88" fill="{PINK}"/>')
+    p.append(f'<polygon points="617,91 616,82 627,88" fill="{EARPINK}"/>')
     p.append(f'<circle cx="630" cy="104" r="21" fill="{CATFILL}"/>')
+    p.append(f'<path d="M620 88 L621 95 M631 86 L631 94" stroke="{TABBY}" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>')
     p.append(f'<path d="M616 103 Q621 107 626 103 M634 103 Q639 107 644 103" fill="none" stroke="{CATDARK}" stroke-width="2.2" stroke-linecap="round"/>')
-    p.append(f'<polygon points="630,110 627.4,113.2 632.6,113.2" fill="{PINK}"/>')
-    p.append(f'<path d="M610 112 L598 109 M611 118 L600 119" stroke="{CATFILL}" stroke-width="2" stroke-linecap="round"/>')
+    p.append(f'<ellipse cx="630" cy="112" rx="8" ry="4.6" fill="{CREAM}"/>')
+    p.append(f'<polygon points="630,110 627.4,113.2 632.6,113.2" fill="{NOSE}"/>')
+    p.append(f'<path d="M610 112 L598 109 M611 118 L600 119" stroke="{CREAM}" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>')
+    # one white front paw tucked out
+    p.append(f'<ellipse cx="664" cy="148" rx="11" ry="4.6" fill="{CREAM}"/>')
+    # tail wrapped along the front, dark tip
     p.append(f'<path d="M700 148 Q736 146 740 128" fill="none" stroke="{CATFILL}" stroke-width="7" stroke-linecap="round"/>')
+    p.append(f'<path d="M740 128 L742 121" stroke="{TABBY}" stroke-width="7" stroke-linecap="round"/>')
     p.append(f'<text x="706" y="88" fill="{PURPLE}" font-size="13" font-family="{FONT}">z</text>')
     p.append(f'<text x="722" y="68" fill="{PURPLE}" font-size="18" font-family="{FONT}">z</text>')
     return "".join(p)
