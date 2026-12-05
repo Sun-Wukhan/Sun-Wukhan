@@ -13,6 +13,7 @@
   "draws": 0,
   "game_number": 2,
   "last_move": "@Sun-Wukhan took B2 as X",
+  "last_player": "Sun-Wukhan",
   "turn": "O",
   "wins": {
     "Sun-Wukhan": 1

@@ -255,7 +255,7 @@ Sifu accepts fish. [Open a feeding issue](https://github.com/Sun-Wukhan/Sun-Wukh
 
 ## 🎮 Tic-Tac-Toe: play against the internet
 
-Click any empty square. It opens a pre-filled issue; press Submit and the board updates itself. You are whoever's turn it is; wins are credited to your GitHub name.
+Click any empty square. It opens a pre-filled issue; press Submit and the board updates itself. You are whoever's turn it is, but nobody moves twice in a row: after your move, someone else has to play the other side. Wins are credited to your GitHub name.
 
 <img align="right" src="https://komarev.com/ghpvc/?username=Sun-Wukhan&style=flat-square&color=blue" alt="Profile views" />
 

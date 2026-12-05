@@ -2,7 +2,9 @@
 """Profile tic-tac-toe, driven by GitHub issues.
 
 Protocol: an issue titled exactly `ttt: move A1` (coordinate case-insensitive)
-plays that square for whoever's turn it is. Anything else is ignored, except
+plays that square for whoever's turn it is. One player cannot make two moves
+in a row: the user who made the last move in the current game must wait for
+someone else to play the other side. Anything else is ignored, except
 `ttt:`-prefixed titles, which get a short usage reply. State lives in
 ttt/state.json; the board is rendered into README.md between the
 <!-- TTT:START --> and <!-- TTT:END --> markers. Every handled issue gets a
@@ -108,6 +110,7 @@ def reset_board(state):
     state["board"] = [""] * 9
     state["turn"] = "X"
     state["game_number"] += 1
+    state["last_player"] = None
 
 
 def main():
@@ -129,6 +132,16 @@ def main():
     state = load_state()
     idx = coord_to_index(coord)
 
+    last_player = state.get("last_player")
+    if last_player and user.lower() == last_player.lower():
+        write_reply(
+            f"Move not played: @{user} made the last move "
+            f"({state['last_move']}). Nobody plays twice in a row here; "
+            f"the {state['turn']} move has to come from someone else. "
+            "The board is unchanged."
+        )
+        return 0
+
     if state["board"][idx]:
         write_reply(
             f"Square {coord} is already taken by {MARKS[state['board'][idx]]}. "
@@ -138,6 +151,7 @@ def main():
 
     mark = state["turn"]
     state["board"][idx] = mark
+    state["last_player"] = user
     state["last_move"] = f"@{user} took {coord} as {mark}"
     reply = f"Move accepted: @{user} took {coord} as {mark} ({MARKS[mark]})."
 
