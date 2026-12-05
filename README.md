@@ -264,11 +264,11 @@ Click any empty square. It opens a pre-filled issue; press Submit and the board 
 | | A | B | C |
 | --- | --- | --- | --- |
 | **1** | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20A1) | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20B1) | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20C1) |
-| **2** | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20A2) | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20B2) | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20C2) |
+| **2** | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20A2) | ❌ | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20C2) |
 | **3** | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20A3) | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20B3) | [⬜](https://github.com/Sun-Wukhan/Sun-Wukhan/issues/new?title=ttt%3A%20move%20C3) |
 
-**Turn:** ❌ (X) to move · **Game #2**
-**Last move:** @Sun-Wukhan took B1 as X
+**Turn:** ⭕ (O) to move · **Game #2**
+**Last move:** @Sun-Wukhan took B2 as X
 
 **Scoreboard (wins):** 1. @Sun-Wukhan: 1
 **Draws:** 0
