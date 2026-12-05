@@ -16,7 +16,7 @@
 
 <div align="center">
 
-<img src="assets/outfit.svg" alt="Sifu's outfit of the day, chosen from Toronto's forecast" />
+<img src="assets/outfit.svg?v=2" alt="Sifu's outfit of the day, chosen from Toronto's forecast" />
 
 </div>
 
@@ -245,7 +245,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 
 <div align="center">
 
-<img src="assets/sifu.svg" alt="Feed Sifu: the profile cat accepts fish" />
+<img src="assets/sifu.svg?v=2" alt="Feed Sifu: the profile cat accepts fish" />
 
 </div>
 
