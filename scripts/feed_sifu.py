@@ -31,6 +31,13 @@ BRIGHT = "#c0caf5"
 GREEN = "#9ece6a"
 YELLOW = "#e0af68"
 PURPLE = "#bb9af7"
+CATFILL = "#9a7b4f"
+TABBY = "#4a3826"
+CREAM = "#f2ede4"
+EYEGREEN = "#b5cc6a"
+NOSE = "#b06a52"
+EARPINK = "#cf8f76"
+CATDARK = "#1a1b27"
 BLUE = "#7aa2f7"
 FONT = "sans-serif"
 MONO = "ui-monospace, Menlo, Consolas, monospace"
@@ -79,6 +86,32 @@ def fish_icon(x, y):
     )
 
 
+def sifu_mini():
+    """Sifu as vector shapes, a mackerel tabby, centred near (78, 92)."""
+    p = []
+    p.append(f'<path d="M108 122 Q133 122 132 99" fill="none" stroke="{CATFILL}" stroke-width="6.5" stroke-linecap="round"/>')
+    p.append(f'<path d="M132 99 L131 92" stroke="{TABBY}" stroke-width="6.5" stroke-linecap="round"/>')
+    p.append(f'<path d="M48 128 L53 100 Q55 86 78 86 Q101 86 103 100 L108 128 Z" fill="{CATFILL}"/>')
+    p.append(f'<path d="M59 96 Q57 106 59 118 M97 96 Q99 106 97 118" fill="none" stroke="{TABBY}" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>')
+    p.append(f'<path d="M78 92 C69 98 68 112 78 123 C88 112 87 98 78 92 Z" fill="{CREAM}"/>')
+    p.append(f'<polygon points="60,55 57,35 75,47" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="96,55 99,35 81,47" fill="{CATFILL}"/>')
+    p.append(f'<polygon points="62,50 60,41 70,47" fill="{EARPINK}"/>')
+    p.append(f'<polygon points="94,50 96,41 86,47" fill="{EARPINK}"/>')
+    p.append(f'<circle cx="78" cy="67" r="22" fill="{CATFILL}"/>')
+    p.append(f'<path d="M68 51 L69.5 58 M78 49.5 L78 57.5 M88 51 L86.5 58" stroke="{TABBY}" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>')
+    p.append(f'<circle cx="70" cy="66" r="2.9" fill="{EYEGREEN}"/>')
+    p.append(f'<circle cx="86" cy="66" r="2.9" fill="{EYEGREEN}"/>')
+    p.append(f'<circle cx="70" cy="66" r="1.4" fill="{CATDARK}"/>')
+    p.append(f'<circle cx="86" cy="66" r="1.4" fill="{CATDARK}"/>')
+    p.append(f'<ellipse cx="78" cy="77" rx="9" ry="5.4" fill="{CREAM}"/>')
+    p.append(f'<polygon points="78,71.5 75.4,74.9 80.6,74.9" fill="{NOSE}"/>')
+    p.append(f'<path d="M56 72 L41 68 M57 78 L43 80 M100 72 L115 68 M99 78 L113 80" stroke="{CREAM}" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>')
+    p.append(f'<ellipse cx="66" cy="128" rx="8.5" ry="4" fill="{CREAM}"/>')
+    p.append(f'<ellipse cx="90" cy="128" rx="8.5" ry="4" fill="{CREAM}"/>')
+    return "".join(p)
+
+
 def render_card(state):
     fish = int(state.get("fish", 0))
     label, note = tier_for(fish)
@@ -90,15 +123,9 @@ def render_card(state):
         f'<rect width="{W}" height="{H}" rx="8" fill="{BG}"/>',
         f'<text x="24" y="34" fill="{BRIGHT}" font-size="15" font-weight="bold" font-family="{FONT}">Feed Sifu</text>',
     ]
-    cat = ["/\\_/\\", "( o.o )", " > ^ <"]
-    y = 66
-    for line in cat:
-        parts.append(
-            f'<text x="30" y="{y}" fill="{PURPLE}" font-size="15" font-family="{MONO}">{esc(line)}</text>'
-        )
-        y += 20
+    parts.append(sifu_mini())
     if fish > 0:
-        parts.append(fish_icon(118, 92))
+        parts.append(fish_icon(140, 92))
     parts.append(
         f'<text x="196" y="86" fill="{GREEN}" font-size="30" font-weight="bold" font-family="{FONT}">{fish} fish</text>'
     )
