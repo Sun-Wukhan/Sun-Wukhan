@@ -187,6 +187,8 @@ Pull requests I have landed in other people's projects, verified against the Git
 ![Vault](https://img.shields.io/badge/Vault-000000?style=for-the-badge&logo=vault&logoColor=white)
 ![Open Policy Agent](https://img.shields.io/badge/Open_Policy_Agent-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+![Ghidra](https://img.shields.io/badge/Ghidra-8B0000?style=for-the-badge&logo=ghidra&logoColor=white)
+![REA](https://img.shields.io/badge/REA-Reverse_Engineer_Anything-111111?style=for-the-badge)
 
 ## 📜 Certifications
 
