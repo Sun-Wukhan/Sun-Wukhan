@@ -104,6 +104,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge)
+![Rego](https://img.shields.io/badge/Rego-566B7E?style=for-the-badge&logo=openpolicyagent&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
@@ -115,6 +116,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 ![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge)
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge)
+![Zscaler](https://img.shields.io/badge/Zscaler-0090DA?style=for-the-badge)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
@@ -168,6 +170,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 ### 🤖 ML/AI & MLOps
 
 ![scikit-learn](https://img.shields.io/badge/scikit-learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NVIDIA Nemotron](https://img.shields.io/badge/NVIDIA_Nemotron-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
 ![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)
 ![Kubeflow](https://img.shields.io/badge/Kubeflow-326CE5?style=for-the-badge)
 ![XGBoost](https://img.shields.io/badge/XGBoost-E80130?style=for-the-badge)
@@ -182,6 +185,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 ![Helm](https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white)
 ![Kustomize](https://img.shields.io/badge/Kustomize-326CE5?style=for-the-badge)
 ![Vault](https://img.shields.io/badge/Vault-000000?style=for-the-badge&logo=vault&logoColor=white)
+![Open Policy Agent](https://img.shields.io/badge/Open_Policy_Agent-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 
 ## 📜 Certifications
@@ -201,6 +205,8 @@ Pull requests I have landed in other people's projects, verified against the Git
 - Terraformer: more provider coverage, safer imports, and a friendlier import wizard
 - Property-based testing hunts against large Go and Python codebases
 - AI agent tooling: control planes, evaluation, and cost visibility
+- Setting up NVIDIA Nemotron as a local LLM, with Rego and Open Policy Agent for policy as code
+- Cloudflare and Zscaler: edge, DNS, and zero trust access configuration
 
 ## 🌱 Currently Learning
 
