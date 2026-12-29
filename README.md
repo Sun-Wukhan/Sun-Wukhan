@@ -60,7 +60,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 
 <div align="center">
 
-![Upstream PRs merged](https://img.shields.io/badge/Upstream_PRs_merged-27%2B-9ece6a?style=for-the-badge)
+![Upstream PRs merged](https://img.shields.io/badge/Upstream_PRs_merged-28%2B-9ece6a?style=for-the-badge)
 ![GitHub Marketplace actions](https://img.shields.io/badge/GitHub_Marketplace_actions-2-bb9af7?style=for-the-badge)
 ![Terraformer v1.0.5 shipping](https://img.shields.io/badge/Terraformer-v1.0.5_shipping-7aa2f7?style=for-the-badge)
 
@@ -79,6 +79,7 @@ Pull requests I have landed in other people's projects, verified against the Git
 | [![Jaeger](https://img.shields.io/badge/Jaeger-2_merged-66CFE3?style=flat-square&logo=jaeger&logoColor=white)](https://github.com/jaegertracing/jaeger) | [#10124](https://github.com/jaegertracing/jaeger/pull/10124) · [#10340](https://github.com/jaegertracing/jaeger/pull/10340) |
 | [![Expo](https://img.shields.io/badge/Expo-1_merged-000020?style=flat-square&logo=expo&logoColor=white)](https://github.com/expo/expo) | [#53443](https://github.com/expo/expo/pull/53443) |
 | [![AI Security Tools](https://img.shields.io/badge/AI_Security_Tools-1_merged-4B275F?style=flat-square)](https://github.com/scadastrangelove/awesome-ai-security-tools) | [#242](https://github.com/scadastrangelove/awesome-ai-security-tools/pull/242) |
+| [![airflow](https://img.shields.io/badge/airflow-1_merged-555555?style=flat-square)](https://github.com/apache/airflow) | [#77597](https://github.com/apache/airflow/pull/77597) |
 | [![kubevirt](https://img.shields.io/badge/kubevirt-1_merged-555555?style=flat-square)](https://github.com/kubevirt/kubevirt) | [#19570](https://github.com/kubevirt/kubevirt/pull/19570) |
 | [![echo](https://img.shields.io/badge/echo-1_merged-555555?style=flat-square)](https://github.com/labstack/echo) | [#3269](https://github.com/labstack/echo/pull/3269) |
 | [![tailscale](https://img.shields.io/badge/tailscale-1_merged-555555?style=flat-square)](https://github.com/tailscale/tailscale) | [#22366](https://github.com/tailscale/tailscale/pull/22366) |
